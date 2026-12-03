@@ -9,7 +9,7 @@
 // Two looks, both free: clean (default, follows your theme) or cartoon (friendly face) - style: clean | cartoon, or Settings > Look
 // type: custom:roborock-buddy-card   (every option is optional - see the README)
 // Languages: English, Spanish and German. It follows Home Assistant's language, or set  language: es | de | en
-const ROBOROCK_BUDDY_VERSION = "1.1.0";
+const ROBOROCK_BUDDY_VERSION = "1.1.1";
 
 // Roborock's own replacement intervals, in hours
 const LIFE = { main_brush: ["Main brush", 300, "mdi:brush"], side_brush: ["Side brush", 200, "mdi:fan"], filter: ["Filter", 150, "mdi:air-filter"],
@@ -254,6 +254,10 @@ const CARTOON_CSS = `
 (window.RoborockBuddyLooks ??= {}).cartoon = { robot: CARTOON_ROBOT, face: artFace, css: css => css + CARTOON_CSS,
   dizzy: (tx, ty) => `<g class="dizzy" transform="translate(${tx} ${f1(ty - 13)}) scale(.85)"><ellipse class="halo" rx="33" ry="9"/>${[0, 1, 2].map(i => `<g class="ox o${i}"><g class="oy o${i}"><path d="M0 -7L2 -2.2L7 -2L3 1L4.4 6L0 3.2L-4.4 6L-3 1L-7 -2L-2 -2.2Z" fill="${["#ffd84d", "#d8b4fe", "#ffd84d"][i]}" stroke="${ART_INK}" stroke-width="1.3" stroke-linejoin="round"/></g></g>`).join("")}</g>` };
 
+// dock kinds the card has seen each robot use (washing the mops -> wash), kept in HA user data
+const DOCK_KEY = "robot_vac_dock";
+// status values that only happen on a dock that washes the mops (V1 robots and Q7)
+const WASH_STATUS = /wash|air_drying|mop_drying|mop_cleaning|mop_airdrying/;
 const LOOK_KEY = "robot_vac_look", LOOK_WORDS = { es: ["Aspecto", "Dibujo", "Sencillo"], de: ["Aussehen", "Comic", "Schlicht"] };
 const CSS = `
 :host { --fg:#ffffff; --muted:#c9d8ea; --ok:#5fd38a; --warn:#ffc15e; --bad:#ff7a7a; --acc:#6fc3ff; --acc2:#9b8cff; display:block; }
@@ -757,9 +761,25 @@ class RobotVacCard extends HTMLElement {
     const c = this._config.dock;
     if (["wash", "empty", "charger", "none"].includes(c)) return c;
     if (this._config.carry) return "none";   // carried to another floor: no dock there
-    if (this._find("switch", /mop_washing/) || this._find("binary_sensor", /clean_water_box/)) return "wash";
+    if (this._find("switch", /mop_washing/) || this._find("binary_sensor", /clean_water_box/)
+      || this._find("sensor", /dock_error|mop_drying_remaining_time/) || this._find("select", /wash_towel_mode/)) return "wash";
+    const seen = this._dockSeen?.[this._v];   // learned from what the robot did (some wash docks have no entities of their own)
+    if (seen === "wash") return "wash";
     if (this._find("switch", /dust_emptying/) || this._find("select", /empty_mode|dust_collection_mode/)) return "empty";   // Q7: dust collection mode select
-    return "charger";
+    return seen === "empty" ? "empty" : "charger";
+  }
+  // remember the dock from the status: washing / drying the mops means a wash dock, emptying the bin at least an auto-empty one
+  _dockLearn(status) {
+    if (!this._dockSeen) {
+      if (!this._dockP) this._dockP = this._hass.callWS({ type: "frontend/get_user_data", key: DOCK_KEY })
+        .then(x => { this._dockSeen = x?.value || {}; this._render(); }).catch(() => { this._dockSeen = {}; });
+      return;
+    }
+    const kind = WASH_STATUS.test(status || "") ? "wash" : status === "emptying_the_bin" ? "empty" : null, had = this._dockSeen[this._v];
+    if (!kind || had === kind || had === "wash") return;
+    this._dockSeen = { ...this._dockSeen, [this._v]: kind };
+    this._hass.callWS({ type: "frontend/get_user_data", key: DOCK_KEY })
+      .then(x => this._hass.callWS({ type: "frontend/set_user_data", key: DOCK_KEY, value: { ...(x?.value || {}), [this._v]: kind } })).catch(() => {});
   }
   _find(dom, re) {
     const h = this._hass, devs = this._devs();
@@ -1454,6 +1474,7 @@ class RobotVacCard extends HTMLElement {
     const mode = v.state === "error" ? "error" : v.state === "cleaning" ? "cleaning" : v.state === "returning" ? "returning" : v.state === "paused" ? "paused"
       : v.state !== "docked" ? "idle" : /wash/.test(status || "") ? "washing" : status === "emptying_the_bin" ? "emptying"
       : drying || status === "air_drying_stopping" ? "drying" : status === "charging" ? "charging" : "docked";
+    this._dockLearn(status);
     const kind = this._dockKind(), artBox = r.getElementById("art"), dry = [/water_shortage/, /clean_water_box|clean_box_empty/].some(re => this._st(this._find("binary_sensor", re))?.state === "on") || dockErr === "water_empty", full = this._st(this._find("binary_sensor", /dirty_water_box|dirty_box_full/))?.state === "on" || dockErr === "waste_water_tank_full", artKey = this._look() + "/" + kind + "/" + mode + (dry ? "/dry" : "") + (full ? "/full" : "");
     const dv = h.devices?.[h.entities?.[this._v]?.device_id];   // the robot's own name (renamed from the card = device name_by_user)
     r.getElementById("robotName").textContent = this._config.robot_name || dv?.name_by_user || dv?.name || a.friendly_name || "Robot";

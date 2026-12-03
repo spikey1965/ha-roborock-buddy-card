@@ -12,6 +12,8 @@ A friendly dashboard card for Roborock robot vacuums in Home Assistant: a pictur
 
 > **Version 1.1.0: two looks, both free.** Clean (the default) follows your Home Assistant theme; Cartoon gives your robot a friendly face. Switch in the card's **Settings** tab, or set `style: cartoon`.
 >
+> **1.1.1:** the right dock picture for wash docks that Home Assistant gives no dock entities for (such as some Qrevo S docks). The card used to draw a plain charger; now it learns the dock the first time the robot washes its mops, and remembers it.
+>
 > **Version 1.0.0: a new look and layout.** It has been tested with a pretend robot; earlier versions run on my Qrevo S and Q7 L5+. Coming from 0.5? Your settings carry on working; `split: false`, `map_popup: false` and `acts_top: false` give the older layout. If something looks wrong, please [open an issue](https://github.com/spikey1965/ha-roborock-buddy-card/issues).
 
 ## What it does
@@ -21,7 +23,7 @@ A friendly dashboard card for Roborock robot vacuums in Home Assistant: a pictur
 - **Water tank warnings**: an empty clean water tank or a full dirty water tank is marked on the picture, when your dock reports it.
 - **Follows your Home Assistant theme**, light or dark.
 - **A map pop-up**: press **Map, rooms & zones** for the live map, your rooms, and the Zone, Wall and No-go tools.
-- **Four robot types**, picked for you from your robot's own entities: mop-wash dock, self-empty dock, charger only, or no dock.
+- **Four robot types**, picked for you from your robot's own entities: mop-wash dock, self-empty dock, charger only, or no dock. If your dock has no entities of its own, the card learns it the first time the robot washes its mops or empties its bin (new in 1.1.1).
 - **Name your robot**: tap the name tag and pick a name from the list (Dustbin Hoffman, Moptimus Prime, Jeeves…) or type your own.
 - **A status line that says what it's doing**: "Cleaning · Kitchen", "Charging", "Drying the mops", with a progress bar, and a red banner when it's stuck ("Main brush jammed").
 - **The live map**, with its empty border trimmed off so the rooms are as big as possible.
@@ -134,7 +136,7 @@ Every option is optional.
 | `carry` | `true` for a robot you carry to this floor: it won't start while it's on its dock, and the picture shows no dock. | `true` |
 | `mode` | Set the cleaning mode before every clean from this card. | `vacuum` |
 | `skip` | Room IDs to leave out of the room list and "Clean all". | `[19]` |
-| `dock` | Force the picture: `wash`, `empty`, `charger` or `none`. Normally picked for you. | `empty` |
+| `dock` | Force the picture: `wash`, `empty`, `charger` or `none`. Normally picked for you, or learned from what the robot does. | `empty` |
 | `schedule` | `false` hides the schedule. | `false` |
 | `also_show` | Your own automations to list (with a switch) in the schedule. | `[automation.evening_clean]` |
 | `notify` | A notify service to tell you when a programme is skipped. | `notify.mobile_app_phone` |
