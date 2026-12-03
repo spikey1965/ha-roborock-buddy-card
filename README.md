@@ -1,5 +1,7 @@
 # Roborock Buddy Card
 
+[![Validate](https://github.com/spikey1965/ha-roborock-buddy-card/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-roborock-buddy-card/actions/workflows/validate.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-roborock-buddy-card)](https://github.com/spikey1965/ha-roborock-buddy-card/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
+
 A friendly dashboard card for Roborock robot vacuums in Home Assistant: a picture of your robot and its dock that follows what it's doing, in a **clean or cartoon look (both free)**, the live map, tap-to-pick rooms, all the controls, dock and brush status, and a **cleaning schedule** you set up right on the card.
 
 📖 [Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-roborock-buddy-card/) · ☕ [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
