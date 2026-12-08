@@ -171,4 +171,4 @@ Thanks to the Home Assistant Roborock integration and python-roborock developers
 
 ## Licence
 
-MIT
+GPL-3.0-or-later, see [LICENSE](LICENSE). Copyright (C) 2026 My Media Build. Up to and including v1.1.1 it was released under the MIT licence.
