@@ -12,6 +12,8 @@ A dashboard card for Roborock robot vacuums in Home Assistant. It shows a pictur
 
 > **Version 1.1.0: two looks, both free.** Clean (the default) follows your Home Assistant theme; Cartoon gives your robot a friendly face. Switch in the card's **Settings** tab, or set `style: cartoon`.
 >
+> **1.1.2:** the battery ring and the charging bolt work when Home Assistant isn't in English. Those two sensors get their names in your language (`sensor.x_bateria`, `sensor.x_akku`), so the card now finds them by their type. You can also set it yourself with `battery:`. Thanks to @Jerotron for the report and the fix idea ([#3](https://github.com/spikey1965/ha-roborock-buddy-card/issues/3)).
+>
 > **1.1.1:** the right dock picture for wash docks that Home Assistant gives no dock entities for (such as some Qrevo S docks). The card used to draw a plain charger; now it learns the dock the first time the robot washes its mops, and remembers it.
 >
 > **Version 1.0.0: a new look and layout.** It has been tested with a pretend robot; earlier versions run on my Qrevo S and Q7 L5+. Coming from 0.5? Your settings carry on working; `split: false`, `map_popup: false` and `acts_top: false` give the older layout. If something looks wrong, please [open an issue](https://github.com/spikey1965/ha-roborock-buddy-card/issues).
@@ -82,7 +84,7 @@ Click the button above. If asked, connect GitHub and click **Add**, then click *
 2. Paste `https://github.com/spikey1965/ha-roborock-buddy-card` and choose the type **Dashboard** if asked.
 3. Find **Roborock Buddy Card** under **New**, open it and click **Install**. Refresh your browser.
 
-Marketplace installs version 1.1.1.
+Marketplace installs version 1.1.2.
 
 The first time you use Marketplace, tick **I understand the risks and agree** and click **Continue**.
 
@@ -91,7 +93,7 @@ On a version older than 2026.11, Marketplace is still called HACS. Use **Downloa
 ### By hand
 
 1. Download `roborock-buddy-card.js` from the [latest release](https://github.com/spikey1965/ha-roborock-buddy-card/releases) and copy it to `config/www/roborock-buddy-card/`.
-2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/roborock-buddy-card/roborock-buddy-card.js?v=1.1.1`, type **JavaScript module**.
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/roborock-buddy-card/roborock-buddy-card.js?v=1.1.2`, type **JavaScript module**.
 3. Refresh your browser.
 
 ## Add the card
@@ -136,6 +138,7 @@ Every option is optional.
 | `carry` | `true` for a robot you carry to this floor: it won't start while it's on its dock, and the picture shows no dock. | `true` |
 | `mode` | Set the cleaning mode before every clean from this card. | `vacuum` |
 | `skip` | Room IDs to leave out of the room list and "Clean all". | `[19]` |
+| `battery` | The battery sensor, if the card picks the wrong one or none. Normally found for you. | `sensor.dusty_bateria` |
 | `dock` | Force the picture: `wash`, `empty`, `charger` or `none`. Normally picked for you, or learned from what the robot does. | `empty` |
 | `schedule` | `false` hides the schedule. | `false` |
 | `also_show` | Your own automations to list (with a switch) in the schedule. | `[automation.evening_clean]` |

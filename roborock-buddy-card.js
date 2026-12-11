@@ -9,7 +9,7 @@
 // Two looks, both free: clean (default, follows your theme) or cartoon (friendly face) - style: clean | cartoon, or Settings > Look
 // type: custom:roborock-buddy-card   (every option is optional - see the README)
 // Languages: English, Spanish and German. It follows Home Assistant's language, or set  language: es | de | en
-const ROBOROCK_BUDDY_VERSION = "1.1.1";
+const ROBOROCK_BUDDY_VERSION = "1.1.2";
 
 // Roborock's own replacement intervals, in hours
 const LIFE = { main_brush: ["Main brush", 300, "mdi:brush"], side_brush: ["Side brush", 200, "mdi:fan"], filter: ["Filter", 150, "mdi:air-filter"],
@@ -786,6 +786,22 @@ class RobotVacCard extends HTMLElement {
     return Object.values(h.entities || {}).find(x => devs.has(x.device_id) && x.entity_id.startsWith(dom + ".")
       && (re.test(x.translation_key || "") || re.test(x.entity_id)))?.entity_id;
   }
+  // 1.1.2: the battery sensor's id is in HA's own language (sensor.x_bateria, sensor.x_akku) and it has no translation_key,
+  // so it's found by its device class. battery: in the config wins.
+  _battery() {
+    const h = this._hass, c = this._config?.battery;
+    if (c && h.states[c]) return c;
+    const own = h.entities?.[this._v]?.device_id, devs = this._devs();
+    const bat = Object.values(h.entities || {}).filter(x => devs.has(x.device_id) && x.entity_id.startsWith("sensor.")
+      && h.states[x.entity_id]?.attributes?.device_class === "battery");
+    return (bat.find(x => x.device_id === own) || bat[0])?.entity_id || this._find("sensor", /battery/);
+  }
+  _charging() {   // 1.1.2: no translation_key either (binary_sensor.x_cargando, binary_sensor.x_ladt), found by device class
+    const h = this._hass, own = h.entities?.[this._v]?.device_id, devs = this._devs();
+    const ch = Object.values(h.entities || {}).filter(x => devs.has(x.device_id) && x.entity_id.startsWith("binary_sensor.")
+      && h.states[x.entity_id]?.attributes?.device_class === "battery_charging");
+    return (ch.find(x => x.device_id === own) || ch[0])?.entity_id || this._find("binary_sensor", /(^|_)charging$/);
+  }
   _st(id) { const s = id && this._hass.states[id]; return s && !["unknown", "unavailable"].includes(s.state) ? s : null; }
   // Some robots (e.g. Saros 20) have no cleaning_mode select. Their "vacuum only" is mop intensity "off", so the card offers
   // Clean with: Vacuum / Vac + mop on that select instead. Returns its entity id, or null when cleaning_mode exists or "off" isn't offered.
@@ -1500,12 +1516,12 @@ class RobotVacCard extends HTMLElement {
     }
 
     this._zoneBtn();
-    const batId = this._find("sensor", /battery/);
+    const batId = this._battery();
     const bat = Number(this._st(batId)?.state ?? a.battery_level), C = 2 * Math.PI * 24;
     r.getElementById("bat").textContent = isNaN(bat) ? "–" : `${bat}%`;
     const br = r.getElementById("batring");
     br.style.strokeDashoffset = C * (1 - (isNaN(bat) ? 0 : bat) / 100); br.style.stroke = bat < 20 ? "var(--bad)" : bat < 40 ? "var(--warn)" : "var(--ok)";
-    r.getElementById("chg").hidden = this._st(this._find("binary_sensor", /(^|_)charging$/))?.state !== "on";
+    r.getElementById("chg").hidden = this._st(this._charging())?.state !== "on";
     r.getElementById("area").textContent = this._fmt(this._find("sensor", /(^|\.|_)cleaning_area$/));
     r.getElementById("time").textContent = this._fmt(this._find("sensor", /(^|\.|_)cleaning_time$/));
     const [lastL, last] = this._when(this._st(this._find("sensor", /last_clean_begin/))?.state) || [];
