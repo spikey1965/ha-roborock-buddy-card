@@ -645,7 +645,7 @@ const I18N = {
     "Suction": "Siła ssania", "Clean with": "Tryb sprzątania", "Mop water": "Ilość wody", "Cleaning pattern": "Trasa sprzątania",
     "for mopping": "dla mopowania", "Area": "Powierzchnia", "Battery": "Bateria", "Care": "Konserwacja", "Schedule": "Harmonogram",
     "Vacuum": "Odkurzanie", "Vac + mop": "Odkurzanie + mop", "Mop": "Mopowanie", "Hoover": "Odkurzanie", "Hoover + mop": "Odkurzanie + mop",
-    "Quiet": "Cichy", "Balanced": "Zrównoważony", "Turbo": "Turbo", "Max": "Maks.", "Max+": "Maks.+", "Off": "Wyłączony",
+    "Quiet": "Cichy", "Balanced": "Wyważony", "Turbo": "Turbo", "Max": "Maks.", "Max+": "Maks.+", "Off": "Wyłączony",
     "Low": "Niski", "Medium": "Średni", "High": "Wysoki", "Mild": "Delikatny", "Moderate": "Umiarkowany", "Intense": "Intensywny",
     "Standard": "Standardowy", "Deep": "Dokładny", "Deep+": "Dokładny+", "Fast": "Szybki", "Gentle": "Łagodny", "Strong": "Mocny",
     "Slight": "Bardzo niski", "Extreme": "Ekstremalny", "Last run": "Ostatnie sprzątanie",
@@ -774,7 +774,7 @@ function i18nText(t, l) {
     const lo = x.toLowerCase();
     if (E[lo] !== undefined) return x[0] === x[0].toUpperCase() && x[0] !== x[0].toLowerCase() ? E[lo][0].toUpperCase() + E[lo].slice(1) : E[lo];
     const dot = x.match(/^(.+)\.$/); if (dot && E[dot[1].toLowerCase()] !== undefined) return one(dot[1]) + ".";
-    const dk = x.match(/^Dock: (.+)\.$/); if (dk) return { es: "Base: ", de: "Station: ", fr: "Base : ", pl: "Stacja: " }[l] + one(dk[1]) + ".";
+    const dk = x.match(/^Dock: (.+)\.$/); if (dk) return { es: "Base: ", de: "Station: ", fr: "Base: ", pl: "Stacja: " }[l] + one(dk[1]) + ".";
     for (const p of I18N_PAT) { const m = x.match(p[0]); if (m) return p[col].replace(/\$(\d)/g, (_, i) => m[+i] ?? ""); }
     // day lists like "Mon, Wed, Fri"
     if (/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(, (Mon|Tue|Wed|Thu|Fri|Sat|Sun))*$/.test(x)) return x.split(", ").map(d => I18N_DAYS[l][d.toLowerCase()][1]).join(", ");
