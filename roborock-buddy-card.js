@@ -9,7 +9,7 @@
 // Three looks, all free: clean (default, follows your theme), native (flat, no nested cards) or cartoon (friendly face) - style: clean | native | cartoon, or Settings > Look
 // type: custom:roborock-buddy-card   (every option is optional - see the README; set  show_look: false  to hide the Look switch)
 // Languages: English, Spanish, German, French, Polish, Hungarian and Italian. It follows Home Assistant's language, or set  language: es | de | fr | pl | hu | it | en
-const ROBOROCK_BUDDY_VERSION = "1.2.0";
+const ROBOROCK_BUDDY_VERSION = "1.2.1";
 
 // Roborock's own replacement intervals, in hours
 const LIFE = { main_brush: ["Main brush", 300, "mdi:brush"], side_brush: ["Side brush", 200, "mdi:fan"], filter: ["Filter", 150, "mdi:air-filter"],
@@ -451,7 +451,7 @@ button ha-icon { --mdc-icon-size:20px; }
 .life div { display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; font-size:11.5px; color:var(--muted); }
 .life .g { position:relative; width:46px; height:46px; }
 .life svg { width:100%; height:100%; transform:rotate(-90deg); } .life circle { fill:none; stroke-width:4; } .life .bg { stroke:#ffffff1c; }
-.life .g ha-icon { position:absolute; inset:0; margin:auto; --mdc-icon-size:18px; color:var(--fg); }
+.life .g ha-icon { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; --mdc-icon-size:18px; color:var(--fg); }
 .life small { font-size:11px; color:var(--fg); font-weight:700; font-variant-numeric:tabular-nums; }
 .alert { display:flex; align-items:center; gap:10px; margin:-4px 0 14px; padding:10px 12px; border-radius:14px; background:#ff7a7a2e; border:1px solid #ff7a7a66; font-size:14px; }
 .alert ha-icon { color:var(--bad); --mdc-icon-size:22px; flex:none; } .alert b { color:#fff; }
