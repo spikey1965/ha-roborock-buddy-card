@@ -87,7 +87,7 @@ Roborock Buddy Card is in the default Marketplace (HACS) list, so you can search
 
 Or click the button above, which opens the card in Marketplace for you.
 
-Marketplace installs version 1.2.1.
+Marketplace installs version 1.2.2.
 
 The first time you use Marketplace, tick **I understand the risks and agree** and click **Continue**.
 
