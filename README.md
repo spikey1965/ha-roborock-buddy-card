@@ -39,7 +39,7 @@ Made by Bob at [My Media Build](https://mymediabuild.uk). If the card is useful 
 - Cleaning pattern (new in 0.3.0): Standard, Deep, Deep+ or Fast, the same setting as the route in the Roborock app. It's always on the card and greys out while the robot only hoovers, because the pattern is for mopping.
 - Dock and care status: dock errors, mop drying, clean water, water box and mop pads, and rings for the main brush, side brush, filter, sensors and dock strainer.
 - A schedule on the card, with programmes like "07:00 weekdays: hoover the living room" or "12:00 every day: hoover the kitchen, then mop it". Each programme is a list of steps run one after another.
-- English, Spanish, German, French, Polish or Hungarian (French thanks to @Akilarounet, Polish thanks to @Krzysztonek; Hungarian new in 1.1.7, thanks to @tommykaa92): the card follows your Home Assistant language. Room names and your robot's name stay as they are.
+- English, Spanish, German, French, Polish, Hungarian or Italian (French thanks to @Akilarounet, Polish thanks to @Krzysztonek, Hungarian thanks to @tommykaa92; Italian new in 1.2.0, thanks to @Edsol): the card follows your Home Assistant language. Room names and your robot's name stay as they are.
 - It works on phones, tablets and wall panels.
 
 ![The map pop-up with a no-go zone and an invisible wall](images/map.png)
@@ -87,7 +87,7 @@ Roborock Buddy Card is in the default Marketplace (HACS) list, so you can search
 
 Or click the button above, which opens the card in Marketplace for you.
 
-Marketplace installs version 1.1.8.
+Marketplace installs version 1.2.0.
 
 The first time you use Marketplace, tick **I understand the risks and agree** and click **Continue**.
 
@@ -128,7 +128,9 @@ Every option is optional.
 | `entity` | The vacuum to show. Leave it out if you have only one Roborock. | `vacuum.dusty` |
 | `find` | Instead of `entity`: pick the robot by a word in its entity ID, name or model. | `"q7\|upstairs"` |
 | `name` | The card's title. | `Downstairs` |
-| `style` | The look: `clean` (the default) or `cartoon`. A look picked in the card's Settings tab wins, until you change this. | `cartoon` |
+| `style` | The look: `clean` (the default), `cartoon` or `native` (flat, without the inner boxes). A look picked in the card's Settings tab wins, until you change this. | `native` |
+| `show_look` | `false` hides the Look buttons, so the card always uses `style`. | `false` |
+| `compact` | `true` makes the card shorter. It works with any `style`. | `true` |
 | `robot_name` | The name on the name tag, if you don't want to rename the robot in Home Assistant. | `Dusty` |
 | `map` | Pin the card to one of the robot's maps (rooms and picture), and load that map before cleaning. For robots with a map per floor. | `Map 1` |
 | `map_height` | The smallest height of the map, in pixels (default 300). | `260` |
@@ -149,7 +151,7 @@ Every option is optional.
 | `dock_hours` | Shown in the reminder on mop steps if your dock only has power at certain times. | `00:30-07:30` |
 | `bin_helper`, `bin_every` | For robots without a self-empty dock: an `input_number` helper that remembers when you last emptied the bin, and how many runs between emptying (default 2). An **Emptied** button appears on the card. | `input_number.bin_emptied`, `3` |
 | `where` | Shown in the "no map yet" message. | `upstairs` |
-| `language` | The card's language: `en`, `es`, `de`, `fr`, `pl` or `hu`. Normally it follows your Home Assistant language. | `es` |
+| `language` | The card's language: `en`, `es`, `de`, `fr`, `pl`, `hu` or `it`. Normally it follows your Home Assistant language. | `es` |
 
 ## Good to know
 
@@ -161,9 +163,9 @@ Every option is optional.
 
 ## Languages
 
-The card speaks English, Spanish (*español*), German (*Deutsch*), French (*français*), Polish (*polski*) and Hungarian (*magyar*), and follows the language set in your Home Assistant profile. To pick one for a single card, add `language: es` (or `de`, `fr`, `pl`, `hu`, `en`). Anything without a translation stays in English.
+The card speaks English, Spanish (*español*), German (*Deutsch*), French (*français*), Polish (*polski*), Hungarian (*magyar*) and Italian (*italiano*), and follows the language set in your Home Assistant profile. To pick one for a single card, add `language: es` (or `de`, `fr`, `pl`, `hu`, `it`, `en`). Anything without a translation stays in English.
 
-The card isn't taking new languages at the moment. If a word came out wrong in one of these, open an issue with the correction. Thanks to @pater79 for asking for Spanish.
+The card isn't taking new languages at the moment. If a word came out wrong in one of these, open an issue with the correction. Each language has its own file in [src/locales](src/locales). Thanks to @pater79 for asking for Spanish.
 
 ## Support
 
